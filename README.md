@@ -28,14 +28,21 @@ Para validar a compilação:
 npm run build
 ```
 
+## Estrutura acrescentada
+
+- `supabase/migrations/0001_initial_schema.sql`: primeira proposta de esquema PostgreSQL, perfis, produtos, afiliados, encomendas, comprovativos, comissões, comunidades e políticas RLS.
+- `docs/PLATFORM_SPEC.md`: requisitos funcionais, fluxos de compra, regras de afiliados, pagamentos e critérios de segurança.
+
+A migração SQL é uma base inicial para revisão e aplicação num projecto Supabase; ainda não foi aplicada a uma base de dados activa nem testada num ambiente de produção.
+
 ## Próximas etapas
 
-1. Ligar Supabase Auth e base de dados PostgreSQL.
-2. Criar perfis e permissões: cliente, afiliado, produtor, moderador e administrador.
-3. Implementar catálogo, encomendas e comprovativos de pagamento.
-4. Implementar links de afiliado, atribuição de vendas e comissões no servidor.
-5. Implementar comunidades e entrega de produtos digitais.
-6. Integrar Meta Pixel e Conversions API com consentimento e segredos protegidos no backend.
+1. Criar projecto Supabase e configurar variáveis de ambiente.
+2. Rever e aplicar a migração SQL num ambiente de desenvolvimento.
+3. Ligar autenticação e formulários reais ao painel React.
+4. Implementar Edge Functions para criação de encomendas, atribuição de afiliados e cálculo de comissões.
+5. Configurar armazenamento privado para comprovativos e ficheiros digitais.
+6. Integrar gateway de pagamentos autorizado e Meta Pixel/Conversions API com segredos apenas no backend.
 
 ## Pagamentos em Angola
 
